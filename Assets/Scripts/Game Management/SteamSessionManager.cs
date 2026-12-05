@@ -1,9 +1,11 @@
-using UnityEngine;
-using Unity.Netcode;
+using Netcode.Transports.Facepunch;
 using Steamworks;
 using Steamworks.Data;
-using Netcode.Transports.Facepunch;
 using System;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class SteamSessionManager : MonoBehaviour
 {
@@ -12,9 +14,16 @@ public class SteamSessionManager : MonoBehaviour
     [field: SerializeField] public uint AppID { get; private set; }
     [field: SerializeField] public int MaxMembers { get; private set; } = 4;
 
+    private const string _mainLevel = "MainLevel";
     private FacepunchTransport transport = null;
 
     public Lobby? currentLobby { get; private set; } = null;
+
+
+    public UnityEvent<bool, Lobby> OnLobbyJoined;
+    public UnityEvent<Friend> OnPlayerJoined;
+    public UnityEvent<Friend, Lobby> OnPlayerLeave;
+    public UnityEvent OnLobbyDisconnected;
 
     private void Awake()
     {
@@ -110,19 +119,24 @@ public class SteamSessionManager : MonoBehaviour
     private void OnLobbyMemberLeave(Lobby lobby, Friend friend)
     {
         Debug.Log("Friend left lobby: " + friend.Name);
+        OnPlayerLeave.Invoke(friend, lobby);
     }
 
     private void OnLobbyMemberJoined(Lobby lobby, Friend friend)
     {
         Debug.Log("Friend joined lobby: " + friend.Name);
+        OnPlayerJoined.Invoke(friend);
     }
 
     private void OnLobbyEntered(Lobby lobby)
     {
         if (NetworkManager.Singleton.IsHost)
         {
+            OnLobbyJoined.Invoke(true, lobby);
             return;
         }
+
+        OnLobbyJoined.Invoke(false, lobby);
         StartClient(currentLobby.Value.Owner.Id);
     }
 
@@ -164,12 +178,21 @@ public class SteamSessionManager : MonoBehaviour
 
     private void OnClientDisconnectedCallback(ulong obj)
     {
+        OnLobbyDisconnected.Invoke();
         throw new NotImplementedException();
     }
 
     private void OnClientConnectedCallback(ulong obj)
     {
         throw new NotImplementedException();
+    }
+
+    public void StartGame()
+    {
+        if (NetworkManager.Singleton.IsHost)
+        {
+            NetworkManager.Singleton.SceneManager.LoadScene(_mainLevel, LoadSceneMode.Single);
+        }
     }
 
     public void Disconnected()
@@ -196,7 +219,9 @@ public class SteamSessionManager : MonoBehaviour
             NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnectedCallback;
             NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnectedCallback;
         }
+
         NetworkManager.Singleton.Shutdown(true);
+        OnLobbyDisconnected.Invoke();
     }
 
 
