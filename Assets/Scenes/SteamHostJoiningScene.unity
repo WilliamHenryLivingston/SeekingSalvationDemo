@@ -1180,7 +1180,7 @@ MonoBehaviour:
   _lobbyScreenPanel: {fileID: 1741922568}
   _startGameButton: {fileID: 1411434629}
   _playerNameText: {fileID: 199504296}
-  _playerNameList: {fileID: 199504294}
+  _playerNameList: {fileID: 1717199377}
 --- !u!1 &1181785182
 GameObject:
   m_ObjectHideFlags: 0

@@ -77,9 +77,13 @@ public class TitleScreenManager : MonoBehaviour
     // Adds remove player to the lobby list
     public void RemovePlayer(Friend friend, Lobby lobby)
     {
-        TMP_Text text = Instantiate(_playerNameText, _playerNameList.transform);
-        text.text = friend.Name;
-        _playersTextList.Add(text);
+        foreach (TMP_Text text in _playersTextList)
+        {
+            if (text.text == friend.Name)
+            {
+                Destroy(text.gameObject);
+            }
+        }
 
         if (lobby.Owner.Id == Steamworks.SteamClient.SteamId)
         {
@@ -117,7 +121,7 @@ public class TitleScreenManager : MonoBehaviour
 #if UNITY_EDITOR
         EditorApplication.ExitPlaymode();
 #else
-        Application.Quit();
+        Application.Quit();S
 #endif
     }
 }
