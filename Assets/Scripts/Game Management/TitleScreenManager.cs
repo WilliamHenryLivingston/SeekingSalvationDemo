@@ -79,6 +79,7 @@ public class TitleScreenManager : MonoBehaviour
     {
         foreach (TMP_Text text in _playersTextList)
         {
+            Debug.Log(text);
             if (text.text == friend.Name)
             {
                 Destroy(text.gameObject);
