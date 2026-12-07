@@ -97,6 +97,11 @@ public class TitleScreenManager : MonoBehaviour
 
         SteamSessionManager.Instance.Disconnected();
 
+        if (_playersTextList.Count == 0)
+        {
+            return;
+        }
+
         // Removes old player text
         foreach (TMP_Text text in _playersTextList)
         {
