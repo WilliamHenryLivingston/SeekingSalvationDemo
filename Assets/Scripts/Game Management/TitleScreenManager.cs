@@ -112,6 +112,7 @@ public class TitleScreenManager : MonoBehaviour
         // Removes old player text
         foreach (TMP_Text text in _playersTextList)
         {
+            Debug.Log(text.text + " Text Remove");
             Destroy(text.gameObject);
         }
 
