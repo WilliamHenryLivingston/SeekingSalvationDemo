@@ -104,7 +104,7 @@ public class TitleScreenManager : MonoBehaviour
 
         SteamSessionManager.Instance.Disconnected();
 
-        if (_playersTextList == null || _playersTextList.Count == 0)
+        if (_playersTextList == null || _playersTextList.Count < 1)
         {
             return;
         }
