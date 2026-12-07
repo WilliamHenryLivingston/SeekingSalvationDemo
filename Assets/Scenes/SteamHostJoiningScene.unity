@@ -1176,11 +1176,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86a0b357b6601c749920520a46c8738b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleScreenManager
-  _titleScrenPanel: {fileID: 0}
-  _lobbyScreenPanel: {fileID: 0}
-  _startGameButton: {fileID: 0}
-  _playerNameText: {fileID: 0}
-  _playerNameList: {fileID: 0}
+  _titleScrenPanel: {fileID: 1344622496}
+  _lobbyScreenPanel: {fileID: 1741922568}
+  _startGameButton: {fileID: 1411434629}
+  _playerNameText: {fileID: 199504296}
+  _playerNameList: {fileID: 199504294}
 --- !u!1 &1181785182
 GameObject:
   m_ObjectHideFlags: 0

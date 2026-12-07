@@ -130,6 +130,8 @@ public class SteamSessionManager : MonoBehaviour
 
     private void OnLobbyEntered(Lobby lobby)
     {
+        Debug.Log("Lobby entered :)");
+
         if (NetworkManager.Singleton.IsHost)
         {
             OnLobbyJoined.Invoke(true, lobby);
