@@ -82,7 +82,9 @@ public class TitleScreenManager : MonoBehaviour
             Debug.Log(text);
             if (text.text == friend.Name)
             {
+                _playersTextList.Remove(text);
                 Destroy(text.gameObject);
+                break;
             }
         }
 
@@ -112,6 +114,8 @@ public class TitleScreenManager : MonoBehaviour
         {
             Destroy(text.gameObject);
         }
+
+        _playersTextList.Clear();
     }
 
 
