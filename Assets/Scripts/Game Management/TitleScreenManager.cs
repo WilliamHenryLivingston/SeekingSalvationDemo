@@ -97,11 +97,11 @@ public class TitleScreenManager : MonoBehaviour
     {
         _startGameButton.SetActive(false);
         _lobbyScreenPanel.SetActive(false);
-        _titleScrenPanel.SetActive(false);
+        _titleScrenPanel.SetActive(true);
 
         SteamSessionManager.Instance.Disconnected();
 
-        if (_playersTextList.Count == 0)
+        if (_playersTextList == null || _playersTextList.Count == 0)
         {
             return;
         }

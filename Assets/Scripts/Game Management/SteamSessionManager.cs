@@ -181,12 +181,12 @@ public class SteamSessionManager : MonoBehaviour
     private void OnClientDisconnectedCallback(ulong obj)
     {
         OnLobbyDisconnected.Invoke();
-        throw new NotImplementedException();
+        Debug.Log("Client disconnected");
     }
 
     private void OnClientConnectedCallback(ulong obj)
     {
-        throw new NotImplementedException();
+        Debug.Log("Client connected");
     }
 
     public void StartGame()
