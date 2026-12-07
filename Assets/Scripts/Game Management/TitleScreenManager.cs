@@ -106,6 +106,7 @@ public class TitleScreenManager : MonoBehaviour
 
         if (_playersTextList == null || _playersTextList.Count < 1)
         {
+            Debug.Log("No other players are in lobby to remove");
             return;
         }
 
